@@ -1,0 +1,154 @@
+/* Ensure the grid stays in 7 columns */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* Force 7 columns */
+  gap: 8px; /* Space between days */
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Labels (S, M, T...) need to span one column each */
+.weekday-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #9ca3af;
+  padding-bottom: 5px;
+}
+
+/* The wrapper must be a grid item */
+.calendar-day-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* The day circle itself */
+.calendar-day {
+  width: 32px; /* Set a fixed size for a perfect circle */
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  border-radius: 8px; /* Or 50% for circles */
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.calendar-day.empty {
+  cursor: default;
+}
+
+.calendar-day.completed {
+  background-color: #d1fae5;
+  color: #065f46;
+  font-weight: bold;
+}
+
+/* POPUP STYLING */
+.calendar-popup {
+  position: absolute;
+  bottom: 120%; /* Sits above the day */
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937; /* Dark theme for contrast */
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  width: 140px;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  pointer-events: none; /* Prevents flickering when mouse moves */
+  animation: fadeIn 0.2s ease-out;
+}
+
+.popup-title {
+  font-size: 0.7rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+  border-bottom: 1px solid #374151;
+  padding-bottom: 3px;
+}
+
+.calendar-popup ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.calendar-popup li {
+  font-size: 0.65rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+
+.popup-arrow {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #1f2937;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between; /* Month on left, arrows on right */
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.calendar-header h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.cal-btns {
+  display: flex;
+  gap: 8px; /* Space between arrows */
+}
+
+.cal-btns button {
+  background: #f3f4f6; /* Subtle background for the buttons */
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #6366f1;
+  font-weight: bold;
+  font-size: 0.8rem;
+  transition: background 0.2s;
+}
+
+.cal-btns button:hover {
+  background: #e5e7eb;
+}
+
+/* Remove bullets and padding from popup list */
+.calendar-popup ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.calendar-popup li {
+  font-size: 0.65rem;
+  padding: 2px 0;
+  border-bottom: 1px solid #374151; /* Subtle separator between items */
+}
+
+.calendar-popup li:last-child {
+  border-bottom: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, 5px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}

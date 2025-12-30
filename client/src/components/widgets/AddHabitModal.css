@@ -1,0 +1,63 @@
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 400px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; color: #666; }
+.form-group input, .form-group select {
+  width: 100%; padding: 10px; border: 1px solid #eee; border-radius: 8px;
+}
+
+.modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+.save-btn { flex: 1; background: #6366f1; color: white; border: none; padding: 12px; border-radius: 10px; cursor: pointer; }
+.cancel-btn { background: #f3f4f6; border: none; padding: 12px; border-radius: 10px; cursor: pointer; }
+
+/* Base style for all tags */
+.category-tag {
+  font-size: 0.65rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Color variations based on category name */
+.category-tag.health {
+  background-color: #e0e7ff; /* Light Blue/Indigo */
+  color: #4338ca;
+}
+
+.category-tag.wellness {
+  background-color: #fce7f3; /* Light Pink */
+  color: #9d174d;
+}
+
+.category-tag.social {
+  background-color: #fef3c7; /* Light Yellow/Amber */
+  color: #92400e;
+}
+
+.category-tag.productivity {
+  background-color: #d1fae5; /* Light Green */
+  color: #065f46;
+}
+
+.category-tag.lifestyle {
+  background-color: #ffedd5; /* Light Orange */
+  color: #9a3412;
+}

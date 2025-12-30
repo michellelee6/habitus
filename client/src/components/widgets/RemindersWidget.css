@@ -1,0 +1,52 @@
+.reminders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.reminder-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.reminder-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reminder-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.reminder-task {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.reminder-time {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.bell-muted {
+  color: #d1d5db;
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  color: #6366f1;
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+}

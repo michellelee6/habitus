@@ -1,0 +1,204 @@
+.habits-widget {
+  min-height: 400px; /* Forces the container to take up space immediately */
+  display: flex;
+  flex-direction: column;
+}
+
+.habit-list-container {
+  flex: 1;
+}
+
+.habit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.habit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px; 
+  border-radius: 12px;
+  border: 1px solid #f3f4f6; 
+  background-color: white;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  
+  /* Use ONE animation to prevent the 'jump' */
+  animation: habitEntry 0.4s ease-out forwards;
+}
+
+@keyframes habitEntry {
+  from { 
+    opacity: 0; 
+    transform: translateY(8px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+.habit-row:hover {
+  border-color: #6366f1;
+  background-color: #fcfcff;
+  transform: translateX(4px);
+}
+
+.habit-row.completed {
+  border-color: #10b981;
+  background-color: #f0fff4;
+}
+
+/* Added margin to the text wrapper to ensure meta info doesn't feel cramped */
+.habit-main-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.habit-text-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.habit-name {
+  font-weight: 600;
+  color: #1f2937;
+  font-size: 0.95rem;
+}
+
+.habit-meta {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+/* Category Tags */
+.category-tag {
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Actions Alignment */
+.habit-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 10px; /* Space between info and actions */
+}
+
+.delete-habit-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: all 0.2s ease;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.habit-row:hover .delete-habit-icon {
+  opacity: 0.4;
+}
+
+.delete-habit-icon:hover {
+  opacity: 1 !important;
+  background-color: #fee2e2;
+  transform: scale(1.1);
+}
+
+/* Custom Checkbox */
+.checkbox-wrapper input {
+  display: none;
+}
+
+.custom-checkbox {
+  width: 26px;
+  height: 26px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px; /* Matched the 'Habitus' rounded square look */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.habit-row.completed .custom-checkbox {
+  background-color: #10b981;
+  border-color: #10b981;
+}
+
+.widget-header {
+  display: flex;            
+  justify-content: space-between; 
+  align-items: center;      
+  margin-bottom: 24px; /* Slightly more space before the list starts */
+  padding-bottom: 4px;
+}
+
+.title-group h3 {
+  margin: 0;                 
+  font-size: 1.15rem;
+  font-weight: 800; /* Matching your header's weight */
+  color: #111827;
+  letter-spacing: -0.02em;
+}
+
+.add-habit-btn {
+  /* Matching your sidebar logo gradient */
+  background: #6366f1;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;   
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.add-habit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(99, 102, 241, 0.3);
+  filter: brightness(1.1);
+}
+
+.add-habit-btn:active {
+  transform: translateY(0);
+}
+
+/* Ensure the + icon looks like part of the text */
+.add-habit-btn::before {
+  font-size: 1.1rem;
+  line-height: 0;
+  margin-top: -2px;
+}
+
+.habit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+  /* Ensures items animate when the list length changes */
+  transition: all 0.3s ease; 
+}
+
